@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laptop Sonar</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Local acoustic presence</p>
+          <h1>Laptop Sonar</h1>
+        </div>
+        <p class="status-chip" id="run-state">Idle</p>
+      </header>
+
+      <section class="hero" aria-live="polite">
+        <p class="hero-label">Presence</p>
+        <p class="hero-status" id="presence-status">NOT DETECTED</p>
+        <p class="hero-detail" id="presence-detail">
+          Start sonar, allow the microphone, then stay still while it calibrates.
+        </p>
+      </section>
+
+      <section class="meters" aria-label="Live signal">
+        <article class="meter-card">
+          <div class="meter-head">
+            <h2>Mic level</h2>
+            <span id="mic-level-value">0%</span>
+          </div>
+          <div class="bar" role="meter" aria-labelledby="mic-level-label" aria-valuemin="0" aria-valuemax="100">
+            <div class="bar-fill mic" id="mic-level-bar"></div>
+          </div>
+          <p class="meter-note" id="mic-level-label">Live microphone loudness</p>
+        </article>
+
+        <article class="meter-card">
+          <div class="meter-head">
+            <h2>Combined tone echo</h2>
+            <span id="tone-level-value">0%</span>
+          </div>
+          <div class="bar">
+            <div class="bar-fill tone" id="tone-level-bar"></div>
+          </div>
+          <p class="meter-note">Average energy heard back across the active tones</p>
+        </article>
+
+        <article class="meter-card">
+          <div class="meter-head">
+            <h2>Combined change</h2>
+            <span id="delta-level-value">0%</span>
+          </div>
+          <div class="bar">
+            <div class="bar-fill delta" id="delta-level-bar"></div>
+          </div>
+          <p class="meter-note">Combined echo change from the per-tone baselines</p>
+        </article>
+      </section>
+
+      <section class="scope-card">
+        <div class="meter-head">
+          <h2>Per-tone echoes</h2>
+          <span id="freq-readout">Tones: —</span>
+        </div>
+        <div class="tone-list" id="tone-list"></div>
+      </section>
+
+      <section class="scope-card">
+        <div class="meter-head">
+          <h2>Live spectrum</h2>
+          <span>Markers show each emitted tone</span>
+        </div>
+        <canvas id="spectrum" width="960" height="220" aria-label="Live frequency spectrum"></canvas>
+      </section>
+
+      <section class="controls">
+        <button type="button" id="start-btn">Start sonar</button>
+        <button type="button" id="stop-btn" disabled>Stop</button>
+        <button type="button" id="recal-btn" disabled>Recalibrate</button>
+        <label class="volume">
+          Speaker volume
+          <input id="volume" type="range" min="0.02" max="0.25" step="0.01" value="0.08" />
+        </label>
+      </section>
+
+      <section class="notice" id="notice" hidden></section>
+
+      <section class="help">
+        <h2>How to test</h2>
+        <ol>
+          <li>Click <strong>Start sonar</strong> and allow microphone access.</li>
+          <li>Turn the laptop speakers up. You may hear a faint cluster of high tones.</li>
+          <li>Stay still until calibration finishes. Each tone gets its own baseline.</li>
+          <li>Move a hand or your body in front of the screen. The status should switch to <strong>DETECTED</strong> when the combined echo change rises.</li>
+        </ol>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
